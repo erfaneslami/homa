@@ -5,9 +5,14 @@ import {
   Newsreader,
   Vazirmatn,
 } from "next/font/google"
+import { notFound } from "next/navigation"
+import { hasLocale } from "next-intl"
+import { setRequestLocale } from "next-intl/server"
 
-import "./globals.css"
+import "../globals.css"
+import { SiteHeader } from "@/components/layout/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
+import { routing } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
 
 // Put system fallbacks after both web fonts so Persian glyphs reach the Persian face.
@@ -37,14 +42,23 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
+}
+
+export default async function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+  params,
+}: LayoutProps<"/[locale]">) {
+  const { locale } = await params
+
+  if (!hasLocale(routing.locales, locale)) notFound()
+  setRequestLocale(locale)
+
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={locale === "fa" ? "rtl" : "ltr"}
       suppressHydrationWarning
       className={cn(
         "antialiased",
@@ -56,7 +70,16 @@ export default function RootLayout({
       )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SiteHeader locale={locale} />
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="scroll-mt-16 lg:scroll-mt-20"
+          >
+            {children}
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   )

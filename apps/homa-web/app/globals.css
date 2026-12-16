@@ -5,6 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+    --homa-ivory: #f5f1ea;
+    --homa-ink: #1c1b19;
+    --homa-sand: #e6ded1;
+    --homa-gold: #a8895b;
+    --homa-gold-detail: #795f39;
+    --homa-font-sans: var(--font-inter), var(--font-vazirmatn), sans-serif;
+    --homa-font-heading: var(--font-newsreader), var(--font-markazi-text), serif;
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
@@ -74,8 +81,10 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-inter), var(--font-vazirmatn), sans-serif;
-    --font-heading: var(--font-newsreader), var(--font-markazi-text), serif;
+    --color-homa-ivory: var(--homa-ivory);
+    --color-homa-ink: var(--homa-ink);
+    --font-sans: var(--homa-font-sans);
+    --font-heading: var(--homa-font-heading);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -116,6 +125,13 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@utility homa-focus {
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -129,7 +145,170 @@
   html {
     @apply font-sans;
     }
+  html[lang="fa"] {
+    --homa-font-sans: var(--font-vazirmatn), var(--font-inter), sans-serif;
+    --homa-font-heading: var(--font-markazi-text), var(--font-newsreader), serif;
+  }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
     }
+}
+
+.homa-header {
+  --homa-header-surface: var(--homa-ivory);
+  --homa-header-foreground: var(--homa-ink);
+  block-size: 4rem;
+  border-block-end: 1px solid transparent;
+  color: var(--homa-header-foreground);
+  transition: block-size 300ms ease-out, background-color 300ms ease-out,
+    backdrop-filter 300ms ease-out, border-color 300ms ease-out, color 300ms ease-out;
+}
+
+.dark .homa-header {
+  --homa-header-surface: var(--background);
+  --homa-header-foreground: var(--foreground);
+}
+
+.homa-header[data-scrolled] {
+  background-color: color-mix(in srgb, var(--homa-header-surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-block-end-color: color-mix(in srgb, var(--homa-header-foreground) 10%, transparent);
+}
+
+@media (min-width: 64rem) {
+  .homa-header:not([data-scrolled]) {
+    block-size: 5rem;
+  }
+}
+
+.homa-nav-label::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -0.25rem;
+  block-size: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms ease-out;
+}
+
+[dir="rtl"] .homa-nav-label::after {
+  transform-origin: right center;
+}
+
+a:is(:hover, :focus-visible, [aria-current="page"]) .homa-nav-label::after {
+  transform: scaleX(1);
+}
+
+a[aria-current="page"] .homa-nav-label::after {
+  background-color: var(--homa-gold);
+}
+
+@keyframes homa-draw-mark {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.homa-header[data-draw-logo] .homa-logo-mark path {
+  stroke-dasharray: 1;
+  animation: homa-draw-mark 900ms ease-out both;
+}
+
+.homa-menu {
+  --homa-menu-duration: 600ms;
+  --homa-menu-surface: var(--homa-ivory);
+  --homa-menu-divider: var(--homa-sand);
+  --homa-menu-number: var(--homa-gold-detail);
+  color: var(--homa-ink);
+  /* Base UI waits for the popup's own transition before unmounting its surface. */
+  opacity: 1;
+  transition: opacity var(--homa-menu-duration) ease-out;
+}
+
+.dark .homa-menu {
+  --homa-menu-surface: var(--background);
+  --homa-menu-divider: var(--border);
+  --homa-menu-number: var(--homa-gold);
+  color: var(--foreground);
+}
+
+.homa-menu[data-ending-style] {
+  --homa-menu-duration: 450ms;
+}
+
+.homa-menu:is([data-starting-style], [data-ending-style]) {
+  opacity: 0.99;
+}
+
+.homa-menu-surface {
+  background-color: var(--homa-menu-surface);
+  clip-path: inset(0);
+  transition: clip-path var(--homa-menu-duration) ease-out;
+}
+
+.homa-menu:is([data-starting-style], [data-ending-style]) .homa-menu-surface {
+  clip-path: inset(0 0 100% 0);
+}
+
+.homa-menu-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition-property: opacity, transform;
+  transition-duration: 320ms;
+  transition-timing-function: ease-out;
+}
+
+.homa-menu[data-starting-style] .homa-menu-item {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.homa-menu-glyph span {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 0.75px);
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 400ms ease-out;
+}
+
+.homa-menu-glyph span:first-child {
+  transform: translateY(-4.75px);
+}
+
+.homa-menu-glyph span:last-child {
+  transform: translateY(4.75px);
+}
+
+.homa-menu[data-open] .homa-menu-glyph span:first-child {
+  transform: rotate(45deg);
+}
+
+.homa-menu[data-open] .homa-menu-glyph span:last-child {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homa-header,
+  .homa-nav-label::after,
+  .homa-menu,
+  .homa-menu-surface,
+  .homa-menu-item,
+  .homa-menu-glyph span {
+    transition: none;
+  }
+
+  .homa-header[data-draw-logo] .homa-logo-mark path {
+    animation: none;
+  }
+
+  .homa-menu:is([data-starting-style], [data-ending-style]) .homa-menu-surface {
+    clip-path: none;
+  }
+
+  .homa-menu[data-starting-style] .homa-menu-item {
+    opacity: 1;
+    transform: none;
+  }
 }
