@@ -22,4 +22,4 @@ When an application has a test runner, follow its discovery conventions and name
 
 ## Commits and Pull Requests
 
-Use short, imperative commit subjects such as `Add local setup instructions`. Keep each commit focused on one change. In pull requests, explain the motivation, link related issues, and list the checks you ran and their results. Include screenshots for visible changes. If a check could not run, explain why.
+Follow the [commit message guidelines](COMMIT_GUIDELINES.md). Keep each commit focused on one change. In pull requests, explain the motivation, link related issues, and list the checks you ran and their results. Include screenshots for visible changes. If a check could not run, explain why.
