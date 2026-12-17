@@ -1,0 +1,21 @@
+.home-faq-trigger[aria-expanded="true"] .home-faq-toggle {
+  rotate: 45deg;
+}
+
+.home-faq [data-slot="accordion-content"] {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-faq-toggle {
+    transition: rotate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-faq [data-slot="accordion-content"] {
+    animation: none;
+    transition: none;
+  }
+}

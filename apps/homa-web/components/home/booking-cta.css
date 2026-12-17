@@ -1,0 +1,31 @@
+.home-booking-arch {
+  stroke-opacity: 0.6;
+}
+
+.dark .home-booking-arch {
+  stroke-opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-booking-arch path {
+    stroke-dasharray: 1;
+  }
+
+  .home-booking-arch[data-reveal-pending] path {
+    stroke-dashoffset: 1;
+  }
+
+  .home-booking-arch[data-revealed] path {
+    animation: homa-draw-mark 1.6s var(--editorial-ease) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-booking-arch[data-home-reveal][data-reveal-pending] {
+    opacity: 1;
+  }
+
+  .home-booking-arch[data-home-reveal][data-revealed] {
+    animation: none;
+  }
+}
