@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 
-export function useHomeReveal() {
+export function useHomeReveal(rootMargin = "0px 0px -24px") {
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export function useHomeReveal() {
           observer.unobserve(entry.target)
         }
       },
-      { rootMargin: "0px 0px -24px" }
+      { rootMargin }
     )
 
     for (const target of targets) {
@@ -34,7 +34,7 @@ export function useHomeReveal() {
       for (const target of targets)
         target.removeAttribute("data-reveal-pending")
     }
-  }, [])
+  }, [rootMargin])
 
   return root
 }

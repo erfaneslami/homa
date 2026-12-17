@@ -11,6 +11,10 @@
     --homa-sand: #e6ded1;
     --homa-gold: #a8895b;
     --homa-gold-detail: #795f39;
+    --surface-deep: #171d26;
+    --on-deep: var(--homa-ivory);
+    --homa-gold-accent: var(--homa-gold);
+    --homa-photo-brightness: 1;
     --homa-hero-surface: var(--homa-ivory);
     --homa-hero-text: var(--homa-ink);
     --homa-hero-image-placeholder: var(--homa-sand);
@@ -150,6 +154,10 @@
 }
 
 .dark {
+    --surface-deep: #0d1015;
+    --on-deep: #ece6da;
+    --homa-gold-accent: #c2a576;
+    --homa-photo-brightness: 0.94;
     --homa-hero-surface: var(--homa-ink);
     --homa-hero-text: var(--homa-ivory);
     --homa-hero-image-placeholder: #312b23;
@@ -217,6 +225,9 @@
 }
 
 @theme inline {
+    --color-surface-deep: var(--surface-deep);
+    --color-on-deep: var(--on-deep);
+    --color-homa-gold-accent: var(--homa-gold-accent);
     --color-homa-ivory: var(--homa-ivory);
     --color-homa-ink: var(--homa-ink);
     --color-homa-hero-surface: var(--homa-hero-surface);

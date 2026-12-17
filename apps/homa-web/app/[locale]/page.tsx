@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 
 import { FeaturedStory } from "@/components/home/featured-story"
+import { Films } from "@/components/home/films"
 import { Hero } from "@/components/home/hero"
 import { Introduction } from "@/components/home/introduction"
 import { Samples } from "@/components/home/samples"
@@ -21,6 +22,7 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
       <Introduction locale={locale} />
       <Samples locale={locale} />
       <FeaturedStory locale={locale} />
+      <Films locale={locale} />
     </>
   )
 }
