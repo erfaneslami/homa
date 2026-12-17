@@ -5,7 +5,9 @@ import { setRequestLocale } from "next-intl/server"
 import { FeaturedStory } from "@/components/home/featured-story"
 import { Films } from "@/components/home/films"
 import { Hero } from "@/components/home/hero"
+import { HowItWorks } from "@/components/home/how-it-works"
 import { Introduction } from "@/components/home/introduction"
+import { Locations } from "@/components/home/locations"
 import { Samples } from "@/components/home/samples"
 import { routing } from "@/i18n/routing"
 
@@ -23,6 +25,8 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
       <Samples locale={locale} />
       <FeaturedStory locale={locale} />
       <Films locale={locale} />
+      <HowItWorks locale={locale} />
+      <Locations locale={locale} />
     </>
   )
 }

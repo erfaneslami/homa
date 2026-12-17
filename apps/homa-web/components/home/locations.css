@@ -1,0 +1,71 @@
+.home-location-photo {
+  filter: brightness(var(--homa-photo-brightness));
+}
+
+.home-location-layer {
+  opacity: 0;
+}
+
+.home-location-layer[data-visible] {
+  z-index: 1;
+  opacity: 1;
+}
+
+@media (width >= 64rem) {
+  .home-location-row [data-active] .home-location-number {
+    color: var(--home-gold-number);
+  }
+
+  .home-location-row [data-muted] :is(.home-location-number, .home-location-name) {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-location-layer {
+    transition: opacity 600ms var(--editorial-ease);
+  }
+
+  .home-location-row[data-reveal-pending]:not(:focus-within) .home-location-row-content {
+    opacity: 0;
+  }
+
+  .home-location-row[data-revealed] .home-location-row-content {
+    animation: home-text-rise 600ms var(--editorial-ease) var(--reveal-delay) both;
+  }
+
+  .home-location-row:focus-within .home-location-row-content {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+  .home-location-row {
+    --location-nudge: 8px;
+  }
+
+  .home-location-row:dir(rtl) {
+    --location-nudge: -8px;
+  }
+
+  .home-location-name {
+    transition: translate 400ms var(--editorial-ease), opacity 400ms var(--editorial-ease);
+  }
+
+  .home-location-row [data-active] .home-location-name {
+    translate: var(--location-nudge) 0;
+  }
+
+  [data-home-reveal="location-frame"][data-reveal-pending] .home-location-curtain {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  [data-home-reveal="location-frame"][data-revealed] .home-location-curtain {
+    animation: home-photo-reveal 800ms var(--editorial-ease) both;
+  }
+
+  [data-home-reveal="location-frame"][data-revealed] .home-location-settle {
+    animation: home-photo-settle 900ms var(--editorial-ease) both;
+  }
+}

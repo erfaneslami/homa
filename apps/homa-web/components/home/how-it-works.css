@@ -1,0 +1,80 @@
+.home-timeline {
+  --timeline-dot-center: calc(1.4rem + 4px);
+}
+
+.home-timeline-step {
+  --step-delay: var(--mobile-step-delay);
+}
+
+.home-timeline-step:not(:last-child)::before {
+  position: absolute;
+  inset-block-start: var(--timeline-dot-center);
+  inset-inline-start: 3.5px;
+  inline-size: 1px;
+  block-size: 100%;
+  background-color: var(--home-line);
+  transform-origin: center top;
+  content: "";
+}
+
+.home-timeline-dot {
+  z-index: 1;
+}
+
+@keyframes home-timeline-draw-down {
+  from { transform: scaleY(0); }
+}
+
+@media (width >= 64rem) {
+  .home-timeline {
+    --timeline-dot-center: calc(56px + 0.75rem + 4px);
+  }
+
+  .home-timeline::before {
+    position: absolute;
+    inset-inline: 10%;
+    inset-block-start: var(--timeline-dot-center);
+    block-size: 1px;
+    background-color: var(--home-line);
+    transform-origin: left center;
+    content: "";
+  }
+
+  .home-timeline:dir(rtl)::before {
+    transform-origin: right center;
+  }
+
+  .home-timeline-step:not(:last-child)::before {
+    content: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-timeline[data-reveal-pending] :is(.home-timeline-dot, .home-timeline-number, .home-timeline-copy),
+  .home-timeline[data-reveal-pending]::before,
+  .home-timeline[data-reveal-pending] .home-timeline-step::before {
+    opacity: 0;
+  }
+
+  .home-timeline[data-revealed] .home-timeline-step::before {
+    animation: home-timeline-draw-down 400ms var(--editorial-ease) var(--step-delay) both;
+  }
+
+  .home-timeline[data-revealed] .home-timeline-dot {
+    animation: home-editorial-fade 400ms var(--editorial-ease) var(--step-delay) both;
+  }
+
+  .home-timeline[data-revealed] :is(.home-timeline-number, .home-timeline-copy) {
+    animation: home-text-rise 600ms var(--editorial-ease) calc(var(--step-delay) + 60ms) both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+  .home-timeline[data-revealed]::before {
+    animation: home-line-draw 800ms var(--editorial-ease) both;
+  }
+
+  .home-timeline-step {
+    --step-delay: var(--desktop-step-delay);
+  }
+}

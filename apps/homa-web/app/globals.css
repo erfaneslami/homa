@@ -15,6 +15,11 @@
     --on-deep: var(--homa-ivory);
     --homa-gold-accent: var(--homa-gold);
     --homa-photo-brightness: 1;
+    --home-paper: var(--homa-ivory);
+    --home-ink: var(--homa-ink);
+    --home-sand: var(--homa-sand);
+    --home-line: color-mix(in srgb, var(--home-ink) 10%, transparent);
+    --home-gold-number: var(--homa-gold-detail);
     --homa-hero-surface: var(--homa-ivory);
     --homa-hero-text: var(--homa-ink);
     --homa-hero-image-placeholder: var(--homa-sand);
@@ -158,6 +163,11 @@
     --on-deep: #ece6da;
     --homa-gold-accent: #c2a576;
     --homa-photo-brightness: 0.94;
+    --home-paper: #121417;
+    --home-ink: #ece6da;
+    --home-sand: #1c1f24;
+    --home-line: color-mix(in srgb, var(--home-ink) 12%, transparent);
+    --home-gold-number: var(--homa-gold-accent);
     --homa-hero-surface: var(--homa-ink);
     --homa-hero-text: var(--homa-ivory);
     --homa-hero-image-placeholder: #312b23;
@@ -228,6 +238,11 @@
     --color-surface-deep: var(--surface-deep);
     --color-on-deep: var(--on-deep);
     --color-homa-gold-accent: var(--homa-gold-accent);
+    --color-home-paper: var(--home-paper);
+    --color-home-ink: var(--home-ink);
+    --color-home-sand: var(--home-sand);
+    --color-home-line: var(--home-line);
+    --color-home-gold-number: var(--home-gold-number);
     --color-homa-ivory: var(--homa-ivory);
     --color-homa-ink: var(--homa-ink);
     --color-homa-hero-surface: var(--homa-hero-surface);
