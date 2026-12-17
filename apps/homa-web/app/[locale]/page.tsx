@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server"
 import { FeaturedStory } from "@/components/home/featured-story"
 import { Hero } from "@/components/home/hero"
 import { Introduction } from "@/components/home/introduction"
+import { Samples } from "@/components/home/samples"
 import { routing } from "@/i18n/routing"
 
 export const metadata = { title: "Homa" }
@@ -18,6 +19,7 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
     <>
       <Hero locale={locale} />
       <Introduction locale={locale} />
+      <Samples locale={locale} />
       <FeaturedStory locale={locale} />
     </>
   )
