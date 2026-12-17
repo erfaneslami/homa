@@ -1,19 +1,16 @@
 "use client"
 
 import { usePathname, useSearchParams } from "next/navigation"
-import { Suspense, useSyncExternalStore, type MouseEvent } from "react"
+import { Suspense, type MouseEvent } from "react"
 
 import { headerCopy, languages } from "@/content/navigation"
 import { getPathname, routing, type Locale } from "@/i18n/routing"
 
+import { useLocationHash } from "./use-location-hash"
+
 type LanguageSwitcherProps = {
   locale: Locale
   onSelect?: () => void
-}
-
-function subscribeToHash(update: () => void) {
-  window.addEventListener("hashchange", update)
-  return () => window.removeEventListener("hashchange", update)
 }
 
 function LanguageLinks({
@@ -78,11 +75,7 @@ function LanguageLinksWithUrlState(
   props: LanguageSwitcherProps & { pathname: string }
 ) {
   const query = useSearchParams().toString()
-  const hash = useSyncExternalStore(
-    subscribeToHash,
-    () => location.hash,
-    () => ""
-  )
+  const hash = useLocationHash()
 
   return <LanguageLinks {...props} suffix={(query ? `?${query}` : "") + hash} />
 }

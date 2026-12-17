@@ -16,8 +16,10 @@ export function Films({ locale }: { locale: Locale }) {
 
   return (
     <section
+      id="films"
       aria-labelledby="home-films-title"
-      className="bg-surface-deep py-20 text-start text-on-deep lg:py-32"
+      tabIndex={-1}
+      className="scroll-mt-16 bg-surface-deep py-20 text-start text-on-deep lg:scroll-mt-20 lg:py-32"
     >
       <FilmsReveal className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 lg:mb-12">

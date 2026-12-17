@@ -17,8 +17,10 @@ export function PackagesPreview({ locale }: { locale: Locale }) {
 
   return (
     <section
+      id="packages"
       aria-labelledby="home-packages-title"
-      className="bg-home-paper py-20 text-start text-home-ink lg:py-32"
+      tabIndex={-1}
+      className="scroll-mt-16 bg-home-paper py-20 text-start text-home-ink lg:scroll-mt-20 lg:py-32"
     >
       <EditorialReveal className="mx-auto max-w-7xl px-6 lg:px-10">
         <p

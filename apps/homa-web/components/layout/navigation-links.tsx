@@ -1,11 +1,12 @@
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { headerCopy, navigation } from "@/content/navigation"
 import { getPathname, type Locale } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
+
+import { useLocationHash } from "./use-location-hash"
 
 type NavigationLinksProps = {
   locale: Locale
@@ -19,6 +20,8 @@ export function NavigationLinks({
   onSelect,
 }: NavigationLinksProps) {
   const pathname = usePathname()
+  const hash = useLocationHash()
+  const home = getPathname({ href: "/", locale })
 
   return (
     <nav aria-label={headerCopy[locale].main}>
@@ -28,9 +31,9 @@ export function NavigationLinks({
           mobile ? "flex-col gap-1" : "items-center gap-6 xl:gap-8"
         )}
       >
-        {navigation.map(({ slug, label }, index) => {
-          const href = getPathname({ href: `/${slug}`, locale })
-          const active = pathname === href
+        {navigation.map(({ slug, homeSection, label }, index) => {
+          const fragment = `#${homeSection}`
+          const active = pathname === home && hash === fragment
 
           return (
             <li
@@ -40,9 +43,9 @@ export function NavigationLinks({
                 mobile ? { transitionDelay: `${index * 60}ms` } : undefined
               }
             >
-              <Link
-                href={href}
-                aria-current={active ? "page" : undefined}
+              <a
+                href={`${home}${fragment}`}
+                aria-current={active ? "location" : undefined}
                 onClick={onSelect}
                 className={cn(
                   "inline-flex min-h-11 items-center text-start homa-focus",
@@ -63,7 +66,7 @@ export function NavigationLinks({
                 <span className="homa-nav-label relative inline-block">
                   {label[locale]}
                 </span>
-              </Link>
+              </a>
             </li>
           )
         })}

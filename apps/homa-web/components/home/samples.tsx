@@ -18,7 +18,8 @@ export function Samples({ locale }: { locale: Locale }) {
     <section
       id="samples"
       aria-labelledby="samples-title"
-      className="samples home-editorial scroll-mt-16 text-start"
+      tabIndex={-1}
+      className="samples home-editorial scroll-mt-16 text-start lg:scroll-mt-20"
     >
       <header className="samples-container">
         <p className="flex items-center gap-3 text-xs leading-none tracking-[0.2em] uppercase lang-fa:tracking-normal">

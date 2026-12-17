@@ -1,5 +1,3 @@
-import Link from "next/link"
-
 import { HomaLogo } from "@/components/brand/homa-logo"
 import { headerCopy } from "@/content/navigation"
 import { getPathname, type Locale } from "@/i18n/routing"
@@ -23,13 +21,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         {copy.skip}
       </a>
       <HeaderFrame>
-        <Link
+        <a
           href={homeHref}
           aria-label={copy.home}
           className="inline-flex min-h-11 items-center justify-self-start homa-focus"
         >
           {logo}
-        </Link>
+        </a>
         <div className="hidden lg:block">
           <NavigationLinks locale={locale} />
         </div>

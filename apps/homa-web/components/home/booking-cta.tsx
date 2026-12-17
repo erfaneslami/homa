@@ -15,8 +15,10 @@ export function BookingCta({ locale }: { locale: Locale }) {
 
   return (
     <section
+      id="booking"
       aria-labelledby="home-booking-title"
-      className="relative isolate overflow-clip bg-home-sand py-20 text-center text-home-ink lg:py-32"
+      tabIndex={-1}
+      className="relative isolate scroll-mt-16 overflow-clip bg-home-sand py-20 text-center text-home-ink lg:scroll-mt-20 lg:py-32"
     >
       <EditorialReveal className="mx-auto max-w-7xl px-6 lg:px-10">
         <svg

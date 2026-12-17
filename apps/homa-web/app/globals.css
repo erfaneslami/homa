@@ -363,11 +363,11 @@
   transform-origin: right center;
 }
 
-a:is(:hover, :focus-visible, [aria-current="page"]) .homa-nav-label::after {
+a:is(:hover, :focus-visible, [aria-current="location"]) .homa-nav-label::after {
   transform: scaleX(1);
 }
 
-a[aria-current="page"] .homa-nav-label::after {
+a[aria-current="location"] .homa-nav-label::after {
   background-color: var(--homa-gold);
 }
 

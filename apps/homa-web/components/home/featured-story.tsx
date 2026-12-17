@@ -20,8 +20,10 @@ export function FeaturedStory({ locale }: { locale: Locale }) {
 
   return (
     <section
+      id="featured-story"
       aria-labelledby="featured-story-title"
-      className="home-editorial home-editorial-featured py-20 text-start lg:py-32"
+      tabIndex={-1}
+      className="home-editorial home-editorial-featured scroll-mt-16 py-20 text-start lg:scroll-mt-20 lg:py-32"
     >
       <FeaturedStoryMotion className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-6 lg:grid-cols-12 lg:px-10">
         <figure

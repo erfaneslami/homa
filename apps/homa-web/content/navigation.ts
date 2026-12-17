@@ -1,14 +1,39 @@
 import type { Locale } from "@/i18n/routing"
 
 export const navigation = [
-  { slug: "portfolio", label: { en: "Portfolio", fa: "نمونه کارها" } },
-  { slug: "stories", label: { en: "Stories", fa: "داستان‌ها" } },
-  { slug: "films", label: { en: "Films", fa: "فیلم‌ها" } },
-  { slug: "packages", label: { en: "Packages", fa: "پکیج‌ها" } },
-  { slug: "about", label: { en: "About", fa: "درباره ما" } },
-  { slug: "contact", label: { en: "Contact", fa: "تماس" } },
+  {
+    slug: "portfolio",
+    homeSection: "samples",
+    label: { en: "Portfolio", fa: "نمونه کارها" },
+  },
+  {
+    slug: "stories",
+    homeSection: "featured-story",
+    label: { en: "Stories", fa: "داستان‌ها" },
+  },
+  {
+    slug: "films",
+    homeSection: "films",
+    label: { en: "Films", fa: "فیلم‌ها" },
+  },
+  {
+    slug: "packages",
+    homeSection: "packages",
+    label: { en: "Packages", fa: "پکیج‌ها" },
+  },
+  {
+    slug: "about",
+    homeSection: "about",
+    label: { en: "About", fa: "درباره ما" },
+  },
+  {
+    slug: "contact",
+    homeSection: "booking",
+    label: { en: "Contact", fa: "تماس" },
+  },
 ] as const satisfies readonly {
   slug: string
+  homeSection: string
   label: Record<Locale, string>
 }[]
 

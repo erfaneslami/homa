@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useId, useRef, useState, type ReactNode } from "react"
 
@@ -86,14 +85,14 @@ export function MobileMenu({
       >
         <DialogTitle className="sr-only">{copy.menu}</DialogTitle>
         <div className="relative z-10 flex h-16 shrink-0 items-center justify-between px-6">
-          <Link
+          <a
             href={homeHref}
             aria-label={copy.home}
             onClick={close}
             className="inline-flex min-h-11 items-center homa-focus"
           >
             {logo}
-          </Link>
+          </a>
           <DialogClose
             ref={closeButton}
             aria-label={copy.closeMenu}
