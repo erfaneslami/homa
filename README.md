@@ -14,4 +14,6 @@ bun run dev
 
 Open the local URL printed by Next.js, usually http://localhost:3000.
 
+For phone testing on the same Wi-Fi network, run `bun run dev --hostname 0.0.0.0` and open the computer's Wi-Fi IP address on port 3000, for example `http://192.168.100.15:3000/en`. The two current local addresses are listed in `allowedDevOrigins` in [the Next.js config](apps/homa-web/next.config.ts). If your IP changes, update the list with the new IP and restart the dev server. Open the mobile menu and scroll the page to confirm that the browser connected successfully.
+
 From `apps/homa-web`, run `bun run lint`, `bun run typecheck`, and `bun run build` to check the code and create a production build. Use `bun run format` to format TypeScript files and `bun run start` to serve the production build.
