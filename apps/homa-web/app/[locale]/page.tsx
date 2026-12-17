@@ -2,7 +2,9 @@ import { notFound } from "next/navigation"
 import { hasLocale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 
+import { FeaturedStory } from "@/components/home/featured-story"
 import { Hero } from "@/components/home/hero"
+import { Introduction } from "@/components/home/introduction"
 import { routing } from "@/i18n/routing"
 
 export const metadata = { title: "Homa" }
@@ -12,5 +14,11 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  return <Hero locale={locale} />
+  return (
+    <>
+      <Hero locale={locale} />
+      <Introduction locale={locale} />
+      <FeaturedStory locale={locale} />
+    </>
+  )
 }

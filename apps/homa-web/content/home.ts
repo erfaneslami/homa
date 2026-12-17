@@ -28,7 +28,7 @@ export const heroCopy = {
     portfolio: "View our work",
     facts: ["Based in Shiraz", "Travelling worldwide", "Since 2016"],
     selectedWork: "Selected work · 2026",
-    caption: "Sara & Ali · Shiraz",
+    caption: "Niloofar & Erfan · Shiraz",
     scroll: "Scroll",
     alt: {
       portrait:
@@ -46,7 +46,7 @@ export const heroCopy = {
     portfolio: "دیدن نمونه‌کارها",
     facts: ["مستقر در شیراز", "همراه شما در سراسر جهان", "از سال ۲۰۱۶"],
     selectedWork: "گزیدهٔ آثار · ۲۰۲۶",
-    caption: "سارا و علی · شیراز",
+    caption: "نیلوفر و عرفان · شیراز",
     scroll: "پیمایش",
     alt: {
       portrait: "عروس دستش را روی گونهٔ داماد گذاشته و به او نزدیک شده است",
