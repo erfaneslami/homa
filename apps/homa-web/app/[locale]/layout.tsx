@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils"
 // Put system fallbacks after both web fonts so Persian glyphs reach the Persian face.
 const newsreader = Newsreader({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-newsreader",
   adjustFontFallback: false,
 })

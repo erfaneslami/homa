@@ -10,6 +10,9 @@
     --homa-sand: #e6ded1;
     --homa-gold: #a8895b;
     --homa-gold-detail: #795f39;
+    --homa-hero-surface: var(--homa-ivory);
+    --homa-hero-text: var(--homa-ink);
+    --homa-hero-image-placeholder: var(--homa-sand);
     --homa-font-sans: var(--font-inter), var(--font-vazirmatn), sans-serif;
     --homa-font-heading: var(--font-newsreader), var(--font-markazi-text), serif;
     --background: oklch(1 0 0);
@@ -47,6 +50,9 @@
 }
 
 .dark {
+    --homa-hero-surface: var(--homa-ink);
+    --homa-hero-text: var(--homa-ivory);
+    --homa-hero-image-placeholder: #312b23;
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);
@@ -83,6 +89,8 @@
 @theme inline {
     --color-homa-ivory: var(--homa-ivory);
     --color-homa-ink: var(--homa-ink);
+    --color-homa-hero-surface: var(--homa-hero-surface);
+    --color-homa-hero-text: var(--homa-hero-text);
     --font-sans: var(--homa-font-sans);
     --font-heading: var(--homa-font-heading);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -310,5 +318,245 @@ a[aria-current="page"] .homa-nav-label::after {
   .homa-menu[data-starting-style] .homa-menu-item {
     opacity: 1;
     transform: none;
+  }
+}
+
+body:has(.homa-hero) {
+  background-color: var(--homa-hero-surface);
+}
+
+body:has(.homa-hero) .homa-header {
+  --homa-header-surface: var(--homa-hero-surface);
+}
+
+.homa-hero {
+  --primary: var(--homa-hero-text);
+  --primary-foreground: var(--homa-hero-surface);
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.homa-hero-label,
+.homa-hero-index {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.homa-hero-label-line {
+  background-color: var(--homa-gold);
+  transform-origin: left center;
+  animation: homa-hero-draw 600ms var(--hero-ease) both;
+}
+
+.homa-hero:dir(rtl) .homa-hero-label-line {
+  transform-origin: right center;
+}
+
+.homa-hero-label-copy {
+  animation: homa-hero-fade 600ms var(--hero-ease) both;
+}
+
+.homa-hero-title {
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.homa-hero-title-mask {
+  display: block;
+  overflow: clip;
+  /* The mask needs room for italic overhangs and descenders. */
+  padding: 0.08em 0.045em 0.14em;
+  margin: -0.08em -0.045em -0.14em;
+}
+
+.homa-hero-title-line {
+  display: block;
+  animation: homa-hero-rise-line 900ms var(--hero-ease) var(--hero-title-delay, 180ms) both;
+}
+
+.homa-hero-title-mask:nth-child(2) {
+  --hero-title-delay: 300ms;
+}
+
+.homa-hero-title-mask:nth-child(3) {
+  --hero-title-delay: 420ms;
+}
+
+.homa-hero-description {
+  --hero-delay: 440ms;
+  line-height: 1.6;
+}
+
+.homa-hero-actions {
+  --hero-delay: 540ms;
+}
+
+.homa-hero-facts {
+  --hero-delay: 640ms;
+}
+
+.homa-hero-enter {
+  animation: homa-hero-enter 600ms var(--hero-ease) var(--hero-delay) both;
+}
+
+.homa-hero-actions:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.homa-hero-primary:focus-visible {
+  outline: 2px solid var(--homa-hero-text);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.homa-hero-arrow {
+  --hero-arrow-distance: 4px;
+  transition: translate 400ms var(--hero-ease);
+}
+
+.homa-hero:dir(rtl) .homa-hero-arrow {
+  --hero-arrow-distance: -4px;
+}
+
+a:is(:hover, :focus-visible) > .homa-hero-arrow {
+  translate: var(--hero-arrow-distance) 0;
+}
+
+.homa-hero-portrait {
+  translate: 0 var(--hero-portrait-y, 0px);
+}
+
+.homa-hero-crop,
+.homa-hero-detail {
+  background-color: var(--homa-hero-image-placeholder);
+}
+
+.homa-hero-curtain {
+  animation: homa-hero-curtain 1s var(--hero-ease) 180ms both;
+}
+
+.homa-hero-image {
+  animation: homa-hero-settle 1.4s var(--hero-ease) 180ms both;
+}
+
+.homa-hero-frame {
+  border: 1px solid var(--homa-gold);
+  animation: homa-hero-enter 600ms var(--hero-ease) 1180ms both;
+}
+
+.homa-hero-detail {
+  translate: 0 var(--hero-detail-y, 0px);
+  animation: homa-hero-fade 600ms var(--hero-ease) 1580ms both;
+}
+
+.homa-hero-index {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+}
+
+.homa-hero-caption {
+  font-style: italic;
+}
+
+.homa-hero:lang(fa) :is(.homa-hero-label, .homa-hero-index) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.homa-hero:lang(fa) {
+  font-family: var(--font-vazirmatn), sans-serif;
+}
+
+.homa-hero:lang(fa) :is(.homa-hero-title, .homa-hero-caption) {
+  font-family: var(--font-markazi-text), serif;
+}
+
+.homa-hero:lang(fa) .homa-hero-title {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.homa-hero:lang(fa) :is(em, .homa-hero-caption) {
+  font-style: normal;
+}
+
+.homa-hero:lang(fa) em {
+  font-weight: 400;
+}
+
+.homa-hero:lang(fa) :is(.homa-hero-label, .homa-hero-description, .homa-hero-facts) {
+  line-height: 1.9;
+}
+
+.homa-hero-scroll-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--homa-gold);
+  animation: homa-hero-scroll 3s ease-in-out infinite;
+}
+
+@media (min-width: 64rem) {
+  .homa-hero-title {
+    font-size: clamp(3rem, 6.5vw, 6rem);
+  }
+}
+
+@keyframes homa-hero-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes homa-hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes homa-hero-rise-line {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes homa-hero-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes homa-hero-curtain {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes homa-hero-settle {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+@keyframes homa-hero-scroll {
+  0% { opacity: 0; transform: translateY(-100%); }
+  30%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homa-hero :is(
+    .homa-hero-label-line, .homa-hero-label-copy, .homa-hero-title-line,
+    .homa-hero-enter, .homa-hero-curtain, .homa-hero-frame, .homa-hero-detail
+  ) {
+    animation: homa-hero-fade 300ms ease-out both;
+  }
+
+  .homa-hero-image,
+  .homa-hero-scroll-track::after {
+    animation: none;
+  }
+
+  .homa-hero .homa-hero-arrow {
+    --hero-arrow-distance: 0px;
+  }
+
+  .homa-hero :is(.homa-hero-arrow, .homa-hero-primary) {
+    transition: none;
   }
 }

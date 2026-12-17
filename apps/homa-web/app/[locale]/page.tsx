@@ -1,22 +1,16 @@
-import { Button } from "@/components/ui/button"
+import { notFound } from "next/navigation"
+import { hasLocale } from "next-intl"
+import { setRequestLocale } from "next-intl/server"
+
+import { Hero } from "@/components/home/hero"
+import { routing } from "@/i18n/routing"
 
 export const metadata = { title: "Homa" }
 
-export default function Page() {
-  return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="text-[50px]">HOMA</h1>
-          <h1 className="text-[50px]">هما</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
-  )
+export default async function Page({ params }: PageProps<"/[locale]">) {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  setRequestLocale(locale)
+
+  return <Hero locale={locale} />
 }
