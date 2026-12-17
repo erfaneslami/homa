@@ -47,7 +47,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
             src={featuredStoryPhotos.portrait}
             alt={copy.alt.portrait}
             fill
-            loading="lazy"
+            loading="eager"
             sizes="(min-width: 51rem) 768px, calc(100vw - 48px)"
             className="object-cover"
           />
