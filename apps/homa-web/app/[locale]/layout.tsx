@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import {
   Geist_Mono,
   Inter,
@@ -12,8 +13,19 @@ import { setRequestLocale } from "next-intl/server"
 import "../globals.css"
 import { SiteHeader } from "@/components/layout/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
+import { appleStartupImages } from "@/content/launch"
 import { routing } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
+
+export const metadata: Metadata = {
+  appleWebApp: {
+    capable: true,
+    title: "Homa",
+    startupImage: appleStartupImages,
+  },
+  // Next emits the generic capability tag. Include Safari's original tag too.
+  other: { "apple-mobile-web-app-capable": "yes" },
+}
 
 // Put system fallbacks after both web fonts so Persian glyphs reach the Persian face.
 const newsreader = Newsreader({
