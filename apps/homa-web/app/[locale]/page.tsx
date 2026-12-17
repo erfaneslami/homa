@@ -8,7 +8,9 @@ import { Hero } from "@/components/home/hero"
 import { HowItWorks } from "@/components/home/how-it-works"
 import { Introduction } from "@/components/home/introduction"
 import { Locations } from "@/components/home/locations"
+import { PackagesPreview } from "@/components/home/packages-preview"
 import { Samples } from "@/components/home/samples"
+import { Testimonials } from "@/components/home/testimonials"
 import { routing } from "@/i18n/routing"
 
 export const metadata = { title: "Homa" }
@@ -27,6 +29,8 @@ export default async function Page({ params }: PageProps<"/[locale]">) {
       <Films locale={locale} />
       <HowItWorks locale={locale} />
       <Locations locale={locale} />
+      <PackagesPreview locale={locale} />
+      <Testimonials locale={locale} />
     </>
   )
 }
